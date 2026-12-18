@@ -9,6 +9,7 @@
   - `node scripts/try.js borrow S03 BD05 + books`
   - `node scripts/try.js return PM004`
   - `node scripts/try.js overdue`
+  - `node scripts/try.js search mang`
 - Cú pháp chạy trực tiếp app: `node src/app.js <lệnh> [tham số]`
 
 ## Cấu trúc thư mục

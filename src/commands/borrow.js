@@ -1,6 +1,6 @@
 const { readData, writeData } = require('../store');
 const { today, addDays, formatDate } = require('../dates');
-const { normalizeCode, nextLoanCode } = require('../helpers');
+const { normalizeCode, nextLoanCode, isOverdue, remainingCopies } = require('../helpers');
 
 function borrowCommand(args) {
   const rawBook = String((args && args[0]) || '').trim();
@@ -24,6 +24,20 @@ function borrowCommand(args) {
   }
 
   const borrowDate = today();
+  const readerLoans = loans.filter(loan => loan.reader === reader.code && loan.return_date === null);
+
+  if (readerLoans.some(loan => isOverdue(loan, borrowDate))) {
+    return { code: 1, errors: [`${reader.code} có sách quá hạn, cần trả trước khi mượn`] };
+  }
+
+  if (readerLoans.length >= 3) {
+    return { code: 1, errors: [`${reader.code} đang mượn 3 cuốn, không mượn thêm được`] };
+  }
+
+  if (remainingCopies(book, loans) <= 0) {
+    return { code: 1, errors: [`Sách ${book.code} đã hết bản`] };
+  }
+
   const dueDate = addDays(borrowDate, 14);
   const newLoan = {
     code: nextLoanCode(loans),

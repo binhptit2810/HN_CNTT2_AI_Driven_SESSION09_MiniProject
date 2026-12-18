@@ -3,6 +3,7 @@
 const { booksCommand } = require('./commands/books');
 const { borrowCommand } = require('./commands/borrow');
 const { returnCommand } = require('./commands/return');
+const { overdueCommand } = require('./commands/overdue');
 
 const USAGE = [
   'Cách dùng:',
@@ -20,6 +21,7 @@ function run(params) {
   if (cmd === 'books') return booksCommand();
   if (cmd === 'borrow') return borrowCommand(args.slice(1));
   if (cmd === 'return') return returnCommand(args.slice(1));
+  if (cmd === 'overdue') return overdueCommand();
   return { code: 1, errors: USAGE };
 }
 
